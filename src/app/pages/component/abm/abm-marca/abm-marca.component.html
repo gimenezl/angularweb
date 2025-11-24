@@ -1,0 +1,40 @@
+<div class="abm-container">
+  <div class="abm-header">
+    <h2>Gestión de Marca</h2>
+    <p>Alta, modificación y baja de marcas</p>
+  </div>
+
+  <form #f="ngForm" (ngSubmit)="doAction(f)" class="abm-form" ngNativeValidate>
+    
+    <div class="form-group">
+      <label for="nombre">Nombre *</label>
+      <input type="text" id="nombre" name="nombre" required [(ngModel)]="item.nombre" #nombre="ngModel" placeholder="Ingrese el nombre de la marca">
+      <div class="error" *ngIf="nombre.invalid && nombre.touched">
+        El nombre es obligatorio.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="descripcion">Descripción</label>
+      <textarea id="descripcion" name="descripcion" [(ngModel)]="item.descripcion" placeholder="Ingrese descripción"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="tipoMarca">Tipo de Marca *</label>
+      <select id="tipoMarca" name="tipoMarca" required [(ngModel)]="item.tipoMarca" #tipoMarca="ngModel">
+        <option value="">Seleccione</option>
+        <option value="vehículo">Vehículo</option>
+        <option value="máquina">Máquina</option>
+      </select>
+      <div class="error" *ngIf="tipoMarca.invalid && tipoMarca.touched">
+        Seleccione un tipo.
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" >Guardar Marca</button>
+    
+    </div>
+
+  </form>
+</div>

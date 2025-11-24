@@ -1,0 +1,94 @@
+.abm-container {
+  max-width: 1024px;
+  margin: 3rem auto;
+  background: linear-gradient(135deg, #4b6cb7, #182848);
+  color: #fff;
+  border-radius: 15px;
+  padding: 2rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.abm-header h2 {
+  font-size: 2rem;
+  margin-bottom: 0.3rem;
+}
+
+.abm-header p {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 2rem;
+}
+
+.abm-form .form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.5rem;
+}
+
+.abm-form label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.abm-form input,
+.abm-form textarea,
+.abm-form select {
+  padding: 0.8rem;
+  border-radius: 10px;
+  border: none;
+  font-size: 1rem;
+  outline: none;
+  width: 100%;
+  color: #182848;
+}
+
+.abm-form input:focus,
+.abm-form textarea:focus,
+.abm-form select:focus {
+  box-shadow: 0 0 0 3px rgba(255,179,71,0.5);
+}
+
+.abm-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.error {
+  color: #ffb347;
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.form-actions button {
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.form-actions button[type="submit"] {
+  background-color: #ffb347;
+  color: #182848;
+}
+
+.form-actions button[type="submit"]:hover {
+  background-color: #ffc76d;
+}
+
+.btn-cancel {
+  background-color: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+}
+
+.btn-cancel:hover {
+  background-color: rgba(255,255,255,0.2);
+}

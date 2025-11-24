@@ -1,0 +1,31 @@
+<div class="marca-list-container">
+    <app-fil-marca (filter)="doFound($event)"></app-fil-marca>
+
+    <div class="header">
+        <h2>🏷️ Lista de Marcas</h2>
+        <button class="btn-agregar" [routerLink]="['/dashboard/marca/abm/0']">➕ Agregar Marca</button>
+    </div>
+
+    <table class="marca-table">
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Nombre</th>
+                <th>Tipo Marca</th>
+                <th>Descripción</th>
+              <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of items; let i=index">
+                <td data-label="N°">{{ i + 1 }}</td>
+                <td data-label="Nombre">{{ item.nombre }}</td>
+                <td data-label="Tipo">{{ item.tipoMarca }}</td>
+                <td data-label="Descripción">{{ item.descripcion }}</td>
+               <td data-label="Acciones" class="acciones">
+                    <button class="btn-editar" (click)="linkear(item.nombre)">✏️</button>
+                <!--   <button class="btn-eliminar" (click)="preDelete(item)">🗑️</button> --> 
+                </td>
+            </tr>         </tbody>
+    </table>
+</div>

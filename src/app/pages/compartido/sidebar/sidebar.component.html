@@ -1,0 +1,48 @@
+<aside class="sidebar">
+  <div class="sidebar-top">
+    <a [routerLink]="['/dashboard/inicio']" routerLinkActive="active" class="side-link" (click)="closeMenu()">🏠 Menú</a>
+  <!-- Marca -->
+<a [routerLink]="['/dashboard/marca/lst']" routerLinkActive="active" class="side-link" (click)="closeMenu()">
+   🏷️ Marca
+</a>
+
+<!-- Modelo -->
+<a [routerLink]="['/dashboard/modelo/lst']" routerLinkActive="active" class="side-link" (click)="closeMenu()">
+  ⚙️ Modelo
+</a>
+
+<!-- Maquina -->
+<a [routerLink]="['/dashboard/maquina/lst']" routerLinkActive="active" class="side-link" (click)="closeMenu()">
+  🖥️ Maquina
+</a>
+
+<!-- Establecimiento -->
+<a [routerLink]="['/dashboard/establecimiento/lst']" routerLinkActive="active" class="side-link" (click)="closeMenu()">
+   🏢 Establecimiento
+</a>
+
+<!-- Acuerdo -->
+<a [routerLink]="['/dashboard/acuerdo/lst']" routerLinkActive="active" class="side-link" (click)="closeMenu()">
+  <i class="fa fa-handshake"></i> 🤝 Acuerdo
+</a>
+
+<a [routerLink]="['/dashboard/acuerdo-a-vencer']" routerLinkActive="active" class="side-link" (click)="closeMenu()">
+   ⏳ Acuerdos a vencer
+</a>
+
+
+
+     <a [routerLink]="['/dashboard/empleado/lst']" routerLinkActive="active" class="side-link" (click)="closeMenu()"> 
+   👥 Empleados
+</a>
+
+  </div>
+
+  <nav class="side-nav">
+    <a href="#" class="side-link">🚪 Volver al Inicio</a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <small>© VendingNEA</small>
+  </div>
+</aside>

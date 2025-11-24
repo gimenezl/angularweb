@@ -1,0 +1,30 @@
+<div class="admin-root">
+    <!-- Toggle oculto (controla sidebar en móviles) -->
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+
+    <!-- Topbar -->
+    <header class="topbar">
+        <!-- Overlay para cuando el menú está abierto en móvil -->
+        <label for="menu-toggle" class="hamburger" [routerLink]="['/dashboard']">
+            &#9776;
+        </label>
+
+
+        <div class="brand">
+            <img src="assets/logo.png" alt="logo" />
+            <!-- <span>Mi Panel</span> -->
+        </div>
+     
+    </header>
+
+    <!-- Layout principal -->
+    <div class="layout">
+        <!-- Sidebar (es un componente aparte) -->
+        <app-sidebar></app-sidebar>
+
+        <!-- Contenido renderizado -->
+        <main class="content">
+            <router-outlet></router-outlet>
+        </main>
+    </div>
+</div>

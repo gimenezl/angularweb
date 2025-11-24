@@ -1,0 +1,50 @@
+<div class="abm-container">
+  <div class="abm-header">
+    <h2>Gestión de Máquina</h2>
+    <p>Alta y modificación de máquinas</p>
+  </div>
+
+  <form #f="ngForm" (ngSubmit)="doAction(f)" class="abm-form" ngNativeValidate>
+
+    <!-- Nro. Máquina -->
+    <div class="form-group">
+      <label for="nroMaquina">Nro. Máquina *</label>
+      <input type="number" id="nroMaquina" name="nroMaquina" required 
+             [(ngModel)]="item.nroMaquina" #nro="ngModel" placeholder="Ingrese nro. de máquina">
+      <div class="error" *ngIf="nro.invalid && nro.touched">El número es obligatorio.</div>
+    </div>
+
+    <!-- Modelo -->
+    <div class="form-group">
+      <label for="modelo">Modelo *</label>
+      <app-cmb-modelo (select)="seleccionModelo($event)" [dibujar]="item.modelo" required></app-cmb-modelo>
+    </div>
+
+    <!-- Descripción -->
+    <div class="form-group">
+      <label for="descripcion">Descripción</label>
+      <textarea id="descripcion" name="descripcion" [(ngModel)]="item.descripcion"></textarea>
+    </div>
+
+    <!-- Estado Operativo -->
+    <div class="form-group">
+      <label for="estadoOperativo">Estado Operativo *</label>
+      <select id="estadoOperativo" name="estadoOperativo" required 
+              [(ngModel)]="item.estadoOperativo" #estado="ngModel">
+       
+        <option selected value="En Depósito">En Depósito</option>
+        <option value="Operativo">Operativo</option>
+        <option value="Mantenimiento">Mantenimiento</option>
+         <option value="Retirado">Retirado</option>
+      </select>
+      <div class="error" *ngIf="estado.invalid && estado.touched">Seleccione un estado.</div>
+    </div>
+
+    <!-- Botones -->
+    <div class="form-actions">
+      <button type="submit" [disabled]="proccess">{{ nombre !== '0' ? 'Actualizar Máquina' : 'Crear Máquina' }}</button>
+      <button type="button" class="btn-cancel" (click)="back()">Cancelar</button>
+    </div>
+
+  </form>
+</div>

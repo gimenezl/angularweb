@@ -1,0 +1,58 @@
+/* Encabezado */
+.ajs-dialog .ajs-header {
+    background-color: #339af0;
+    /* Azul más suave */
+    color: #fff;
+    font-weight: 500;
+    padding: 12px 16px;
+    border-radius: 6px 6px 0 0;
+    font-size: 1.1rem;
+}
+
+/* Cuerpo del diálogo */
+.ajs-dialog .ajs-body {
+    font-size: 1rem;
+    padding: 20px;
+    color: #333;
+}
+
+/* Footer del diálogo */
+.ajs-dialog .ajs-footer {
+    background-color: #f8f9fa;
+    padding: 12px 16px;
+    border-top: 1px solid #dee2e6;
+    text-align: right;
+}
+
+/* Botón Aceptar */
+.ajs-button.ajs-ok {
+    background-color: #51cf66 !important;
+    /* Verde pastel */
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    margin-right: 10px;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.ajs-button.ajs-ok:hover {
+    background-color: #40c057 !important;
+}
+
+/* Botón Cancelar */
+.ajs-button.ajs-cancel {
+    background-color: #ff6b6b !important;
+    /* Rojo pastel */
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.ajs-button.ajs-cancel:hover {
+    background-color: #fa5252 !important;
+}

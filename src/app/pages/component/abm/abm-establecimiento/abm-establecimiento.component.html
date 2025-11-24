@@ -1,0 +1,56 @@
+<div class="abm-container">
+  <div class="abm-header">
+    <h2>Gestión de Establecimiento</h2>
+    <p>Alta, modificación y baja de establecimientos</p>
+  </div>
+
+  <form #f="ngForm" (ngSubmit)="doAction(f)" class="abm-form" ngNativeValidate>
+    
+    <div class="form-group">
+      <label for="cuit">CUIT *</label>
+      <input type="text" id="cuit" name="cuit" required [(ngModel)]="item.CUIT" #cuit="ngModel" placeholder="Ingrese CUIT">
+      <div class="error" *ngIf="cuit.invalid && cuit.touched">
+        El CUIT es obligatorio.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="nombre">Nombre Comercial *</label>
+      <input type="text" id="nombre" name="nombre" required [(ngModel)]="item.NombreComercial" #nombre="ngModel" placeholder="Ingrese nombre comercial">
+      <div class="error" *ngIf="nombre.invalid && nombre.touched">
+        El nombre comercial es obligatorio.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="descripcion">Descripción Ubicación Física *</label>
+      <textarea id="descripcion" name="descripcion" required [(ngModel)]="item.DescripcionUbicacionFisica" #descripcion="ngModel" placeholder="Ingrese descripción"></textarea>
+      <div class="error" *ngIf="descripcion.invalid && descripcion.touched">
+        La descripción es obligatoria.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="tipoLugar">Tipo de Lugar *</label>
+      <select id="tipoLugar" name="tipoLugar" required [(ngModel)]="item.TipoLugar" #tipoLugar="ngModel">
+        <option value="">Seleccione</option>
+        <option value="Comercial">Comercial</option>
+        <option value="Industrial">Industrial</option>
+        <option value="Otro">Otro</option>
+      </select>
+      <div class="error" *ngIf="tipoLugar.invalid && tipoLugar.touched">
+        Seleccione un tipo de lugar.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="direccion">Dirección</label>
+      <input type="text" id="direccion" name="direccion" [(ngModel)]="item.Direccion" placeholder="Ingrese dirección (opcional)">
+    </div>
+
+    <div class="form-actions">
+      <button type="submit">Guardar Establecimiento</button>
+    </div>
+
+  </form>
+</div>

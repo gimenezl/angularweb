@@ -1,0 +1,89 @@
+/* Estilos generales */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.caratula-container {
+  background-color: white;
+  width: 80%;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.caratula-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.titulo {
+  color: #005a8d;
+  font-size: 3rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.subtitulo {
+  color: #333;
+  font-size: 1.5rem;
+  font-weight: normal;
+  margin: 5px 0;
+}
+
+.caratula-body {
+  padding: 20px;
+}
+
+.cuerpo-titulo {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.titulo-materia {
+  color: #0073e6;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.grupo {
+  margin-top: 30px;
+}
+
+h4 {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.alumnos-lista {
+  list-style-type: none;
+  padding: 0;
+}
+
+.alumnos-lista li {
+  font-size: 1.1rem;
+  margin: 5px 0;
+  color: #555;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 1rem;
+  color: #777;
+}
+
+.footer p {
+  font-weight: bold;
+}

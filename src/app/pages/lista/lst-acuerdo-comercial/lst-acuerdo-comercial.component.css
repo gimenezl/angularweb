@@ -1,0 +1,107 @@
+.marca-list-container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    background: linear-gradient(135deg, #4b6cb7, #182848); /* similar al ABM */
+    color: #fff;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.header h2 {
+    color: #fff;
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.btn-agregar {
+    background-color: #ffb347; /* ABM */
+    color: #182848;
+    border: none;
+    padding: 0.5rem 1rem; /* más pequeño */
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-agregar:hover {
+    background-color: #ffc76d;
+    color: #182848;
+}
+
+/* Tabla con fondo semi-transparente */
+.marca-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.marca-table th,
+.marca-table td {
+    padding: 0.75rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 179, 71, 0.5);
+    color: #fff;
+}
+
+.marca-table th {
+    background-color: rgba(255, 255, 255, 0.2);
+    font-weight: 600;
+}
+
+.marca-table td {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.acciones button {
+    margin: 0 5px;
+    border: none;
+    padding: 0.5rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.btn-editar {
+    background-color: rgba(255, 179, 71, 0.8);
+    color: #182848;
+}
+
+.btn-editar:hover {
+    background-color: #ffc76d;
+}
+
+.btn-eliminar {
+    background-color: rgba(255, 0, 0, 0.6);
+    color: #fff;
+}
+
+.btn-eliminar:hover {
+    background-color: #ff4444;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .marca-table th,
+    .marca-table td {
+        font-size: 0.85rem;
+        padding: 0.5rem;
+    }
+
+    .btn-agregar {
+        font-size: 0.85rem;
+        padding: 0.4rem 0.8rem;
+    }
+}

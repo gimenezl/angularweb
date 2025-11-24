@@ -1,0 +1,43 @@
+<div class="abm-container">
+  <div class="abm-header">
+    <h2>Gestión de Modelo</h2>
+    <p>Alta y modificación  modelos</p>
+  </div>
+
+  <form #f="ngForm" (ngSubmit)="doAction(f)" class="abm-form" ngNativeValidate>
+
+    <div class="form-group">
+      <label for="nombreModelo">Nombre Modelo *</label>
+      <input type="text" id="nombreModelo" name="nombreModelo" required [(ngModel)]="item.nombreModelo" #nombreModelo="ngModel" placeholder="Ingrese nombre del modelo">
+      <div class="error" *ngIf="nombreModelo.invalid && nombreModelo.touched">El nombre es obligatorio.</div>
+    </div>
+
+    <div class="form-group">
+      <label for="fechaFabricacion">Fecha de Fabricación *</label>
+      <input type="date" id="fechaFabricacion" name="fechaFabricacion" required [(ngModel)]="item.fechaFabricacion" #fecha="ngModel">
+      <div class="error" *ngIf="fecha.invalid && fecha.touched">Ingrese la fecha.</div>
+    </div>
+
+    <div class="form-group">
+      <label for="nombreMarca">Marca *</label>
+      
+                <app-cmb-marca (select)="encontro($event)" [dibujar]="item.marca" required>
+                </app-cmb-marca>
+    </div>
+
+    <div class="form-group">
+      <label for="tipoModelo">Tipo de Modelo *</label>
+      <select id="tipoModelo" name="tipoModelo" required [(ngModel)]="item.tipoModelo" #tipo="ngModel">
+        <option value="">Seleccione</option>
+        <option value="vehículo">Vehículo</option>
+        <option value="máquina">Máquina</option>
+      </select>
+      <div class="error" *ngIf="tipo.invalid && tipo.touched">Seleccione un tipo.</div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit">Guardar Modelo</button>
+    </div>
+
+  </form>
+</div>

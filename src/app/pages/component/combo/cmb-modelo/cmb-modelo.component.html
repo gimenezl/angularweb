@@ -1,0 +1,14 @@
+<div class="form-group">
+
+    <select (ngModelChange)="onChange($event)" required name="estado" [(ngModel)]="item" [compareWith]="compareFn"
+        class="form-select" aria-label="Default select example" required>
+        <!-- <option selected="true" selected> Seleccione un {{entity}}</option> -->
+        <option *ngFor="let d of items" [ngValue]="d">
+          [ Marca {{d.marca?.nombre?.toLocaleUpperCase()}} - 
+           Modelo {{d.nombreModelo?.toLocaleUpperCase()}} -
+            Fecha Fabricación {{fecha(d.fechaFabricacion)}} ]
+        </option>
+    </select>
+
+
+</div>

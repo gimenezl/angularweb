@@ -1,0 +1,55 @@
+<div class="abm-container">
+  <div class="abm-header">
+    <h2>Gestión de Acuerdo Comercial</h2>
+    <p>{{ nroAcuerdo === '0' ? 'Alta' : 'Modificación' }} de acuerdo comercial</p>
+  </div>
+
+  <form #f="ngForm" (ngSubmit)="doAction(f)" class="abm-form" ngNativeValidate>
+
+    <!-- Selección de Establecimiento -->
+    <div class="form-group">
+      <label for="establecimiento">Establecimiento *</label>
+      <app-cmb-establecimiento (select)="encontroEstablecimiento($event)" [dibujar]="item.establecimiento" required>
+                </app-cmb-establecimiento>
+    </div>
+
+    <!-- Selección de Máquina -->
+    <div class="form-group">
+      <label for="maquina">Máquina *</label>
+      <app-cmb-maquina (select)="encontroMaquina($event)" [dibujar]="item.maquina" required>
+                </app-cmb-maquina>
+    </div>
+
+    <div class="form-group">
+      <label for="fechaInicio">Fecha de Inicio *</label>
+      <input type="date" id="fechaInicio" name="fechaInicio" required [(ngModel)]="item.fechaInicio" #fechaInicio="ngModel">
+      <div class="error" *ngIf="fechaInicio.invalid && fechaInicio.touched">La fecha de inicio es obligatoria.</div>
+    </div>
+
+    <div class="form-group">
+      <label for="fechaFin">Fecha de Fin</label>
+      <input type="date" id="fechaFin" name="fechaFin" [(ngModel)]="item.fechaFin">
+    </div>
+
+    <div class="form-group">
+      <label for="tipoCondicionComercial">Tipo de Condición Comercial *</label>
+      <select id="tipoCondicionComercial" name="tipoCondicionComercial" required [(ngModel)]="item.tipoCondicionComercial" #tipoCondicionComercial="ngModel">
+        <option value="">Seleccione</option>
+        <option value="porcentual">Porcentual</option>
+        <option value="fijo">Fijo</option>
+      </select>
+      <div class="error" *ngIf="tipoCondicionComercial.invalid && tipoCondicionComercial.touched">Seleccione un tipo.</div>
+    </div>
+
+    <div class="form-group">
+      <label for="valorCondicionComercial">Valor de Condición Comercial *</label>
+      <input type="number" id="valorCondicionComercial" name="valorCondicionComercial" required [(ngModel)]="item.valorCondicionComercial" #valorCondicionComercial="ngModel" step="0.01">
+      <div class="error" *ngIf="valorCondicionComercial.invalid && valorCondicionComercial.touched">El valor es obligatorio.</div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="proccess">{{ nroAcuerdo === '0' ? 'Guardar' : 'Actualizar' }} Acuerdo</button>
+    </div>
+
+  </form>
+</div>

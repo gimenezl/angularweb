@@ -1,0 +1,74 @@
+:host {
+    display: block;
+}
+
+/* Estilos del sidebar */
+.side-link {
+    padding: 0.5rem 1rem;
+    /* menos padding = más compacto */
+    font-size: 1.1rem;
+    /* un poco más chico */
+    color: var(--brown);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    transition: all 0.25s ease;
+}
+
+.side-link:hover {
+    background: var(--cream-2);
+    /* color claro al pasar el mouse */
+}
+
+.side-link.router-link-active {
+    background: var(--color-accent);
+    /* color destacado */
+    color: var(--color-white);
+    border-left: 3px solid var(--color-primary);
+    font-weight: 600;
+}
+.sidebar-top {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+    color: var(--color-primary);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.side-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    color: #999;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.side-link {
+    cursor: pointer;
+    /* 👈 Esto fuerza la manito */
+}
+@media (max-width: 768px) {
+    :host {
+        position: fixed;
+        top: 23px !important;
+        left: 0;
+        bottom: 0;
+        width: var(--sidebar-w);
+        transform: translateX(-100%);
+        z-index: 250;
+        background: var(--white);
+        box-shadow: var(--shadow);
+        transition: transform 0.3s ease;
+    }
+
+    :host(.open) {
+        transform: translateX(0);
+    }
+}

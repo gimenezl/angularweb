@@ -1,0 +1,39 @@
+<div class="marca-list-container">
+    <app-fil-acuerdo-comercial (filter)="doFound($event)"></app-fil-acuerdo-comercial>
+
+    <div class="header">
+        <h2>🏷️ Lista de Acuerdo Comercial</h2>
+        <button class="btn-agregar" [routerLink]="['/dashboard/acuerdo/abm/0']">➕ Agregar Acuerdo Comercial</button>
+    </div>
+
+    <table class="marca-table">
+        <thead>
+            <tr>
+                <th>N°</th>
+                   <th>Nro Acuerdo</th>
+                   <th>Nro Maquina</th>
+                 <th>Establecimiento CUIT</th>
+                     <th>Fecha Inicio</th>
+                       <th>Fecha Fin</th>
+                   
+                
+              <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of items; let i=index">
+                <td data-label="N°">{{ i + 1 }}</td>
+                <td data-label="nro acuerdo">{{ item.nroAcuerdo }}</td>
+                 <td data-label="nro maquina">{{ item?.nroMaquina }}</td>
+                   
+                  <td data-label="establecimiento">{{ item?.cuitEstablecimiento }}</td>
+                 <td data-label="fecha Inicio">{{ fecha(item.fechaInicio) }}</td>
+                  <td data-label="fecha Fin">{{ fecha(item.fechaFin) }}</td>
+               
+               <td data-label="Acciones" class="acciones">
+                    <button class="btn-editar" (click)="linkear(item.nroAcuerdo)">✏️</button>
+            <!--        <button class="btn-eliminar" (click)="preDelete(item)">🗑️</button> -->
+                </td>
+            </tr>         </tbody>
+    </table>
+</div>

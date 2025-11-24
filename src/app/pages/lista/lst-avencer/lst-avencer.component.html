@@ -1,0 +1,56 @@
+<div class="contenedor">
+
+    <h2>📅 Acuerdos Próximos a Vencer</h2>
+
+    <!-- FILTRO POR DÍAS -->
+    <div class="filtro-container">
+        <input type="number" [(ngModel)]="filtroDias" placeholder="Días para vencer" class="form-control filtro-input">
+        
+        <button class="btn btn-primary" (click)="buscarPorDias()">Buscar</button>
+        <button class="btn btn-secondary" (click)="limpiarFiltro()">Limpiar</button>
+    </div>
+
+    <!-- LOADING -->
+    <div *ngIf="loading" class="loading">Cargando...</div>
+
+    <!-- TABLA -->
+    <table class="tabla-vencimientos" *ngIf="!loading && itemsProximos.length > 0">
+        <thead>
+            <tr>
+                <th>Nro Acuerdo</th>
+                <th>Nro Máquina</th>
+                <th>CUIT</th>
+                <th>Inicio</th>
+                <th>Fin</th>
+                <th>Días Restantes</th>
+                <th>Estado</th>
+                
+            </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of itemsProximos"
+    [ngClass]="{
+        'vencido': item.diasRestantes < 0,
+        'vence-hoy': item.diasRestantes === 0,
+        'proximo': item.diasRestantes > 0 && item.diasRestantes <= 15
+    }">
+
+    <td>{{ item.nroAcuerdo }}</td>
+    <td>{{ item.nroMaquina }}</td>
+    <td>{{ item.cuitEstablecimiento }}</td>
+    <td>{{ fecha(item.fechaInicio) }}</td>
+    <td>{{ fecha(item.fechaFin) }}</td>
+    <td>{{ item.diasRestantes }}</td>
+    <td>{{ item.mensajeVencimiento }}</td>
+
+</tr>
+
+        </tbody>
+    </table>
+
+    <div *ngIf="!loading && itemsProximos.length === 0" class="no-data">
+        No hay acuerdos próximos a vencer.
+    </div>
+
+</div>
